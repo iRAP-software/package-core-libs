@@ -502,8 +502,7 @@ namespace iRAP\CoreLibs;
             curl_setopt($ch, CURLOPT_TIMEOUT, 50);
             curl_setopt($ch, CURLOPT_FILE, $fp); 
             curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-            curl_exec($ch); 
-            curl_close($ch);
+            curl_exec($ch);
             fclose($fp);
         }
         else

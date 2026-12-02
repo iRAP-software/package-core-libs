@@ -284,7 +284,6 @@ class Core
             throw new \Exception($errMsg);
         }
 
-        curl_close($ch);
         $ret = json_decode($jsondata); # Decode JSON String
 
         if ($ret == null)
@@ -329,9 +328,6 @@ class Core
 
         # Send the request
         $rawResponse = curl_exec($curl);
-
-        # Close request to clear up some resources
-        curl_close($curl);
 
         # Convert to json object.
         $responseObj = json_decode($rawResponse, $arrayForm); # Decode JSON String
