@@ -27,8 +27,10 @@ class CliLib
         $percentageString = str_pad($percentageString, $percentageStringLength, " ", STR_PAD_LEFT);
         
         $percentageStringLength += 3; // add 2 for () and a space before bar starts.
-        
-        $terminalWidth = `tput cols`;
+        // query the terminal directly for it's width, returns null or false on failures
+        $shell_output = shell_exec('tput cols');
+        // confirm the value is viable, and resort to a fallback if not.
+        $terminalWidth = (is_string($shell_output) && is_numeric(trim($shell_output))) ? (int) trim($shell_output) : 60;
         $barWidth = $terminalWidth - ($percentageStringLength) - 2; // subtract 2 for [] around bar
         $numBars = round(($percentage) / 100 * ($barWidth));
         $numEmptyBars = $barWidth - $numBars;
