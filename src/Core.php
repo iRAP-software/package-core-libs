@@ -635,8 +635,8 @@ class Core
             while (true)
             {
                 $char = fgetc(STDIN);
-
-                if ($char === "\n")
+                // $char will be false at end of input
+                if ($char === "\n" || $char === false)
                 {
                     break;
                 }
